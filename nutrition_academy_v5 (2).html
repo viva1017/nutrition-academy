@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>京东健康营养学院 · 2025学年</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --paper: #F4F0E6;
+  --paper-dark: #EBE5D5;
+  --ink: #1C2B1A;
+  --ink-60: #5C6B5A;
+  --ink-30: #A8B4A6;
+  --forest: #1C3D2E;
+  --forest-light: #EAF0EB;
+  --red: #B83A2A;
+  --red-bg: #F9EDEB;
+  --gold: #C9952A;
+  --gold-bg: #FBF4E3;
+  --rule: #D4CCB8;
+  --serif: 'Noto Serif SC', serif;
+  --sans: 'Noto Sans SC', -apple-system, 'PingFang SC', sans-serif;
+  --mono: 'Courier New', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--forest);
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  position: sticky; top: 0; z-index: 100;
+}
+.topbar-logo { font-family: var(--serif); font-size: 15px; color: rgba(255,255,255,0.9); letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
+.topbar-logo::before { content: ''; display: block; width: 18px; height: 18px; border: 1.5px solid rgba(255,255,255,0.35); border-radius: 50%; }
+.topbar-nav { display: flex; gap: 28px; font-size: 12px; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; }
+.topbar-nav a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.topbar-nav a:hover { color: rgba(255,255,255,0.9); }
+.topbar-cta { font-size: 12px; color: rgba(255,255,255,0.6); border: 0.5px solid rgba(255,255,255,0.25); padding: 6px 18px; border-radius: 2px; cursor: pointer; background: transparent; font-family: var(--sans); transition: all 0.2s; }
+.topbar-cta:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ── LAYOUT ── */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+.page-sec { padding: 80px 0; border-bottom: 0.5px solid var(--rule); }
+.page-sec.on-white { background: #fff; }
+.page-sec.on-paper { background: var(--paper); }
+.page-sec.on-dark { background: var(--paper-dark); }
+.perforated { height: 1px; background: repeating-linear-gradient(90deg, var(--rule) 0, var(--rule) 8px, transparent 8px, transparent 16px); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.two-col.center { align-items: center; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+
+/* ── TYPE ── */
+.kicker { font-size: 10px; letter-spacing: 0.2em; color: var(--ink-30); text-transform: uppercase; margin-bottom: 8px; }
+.sec-title { font-family: var(--serif); font-size: 38px; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 12px; }
+.sec-desc { font-size: 14px; color: var(--ink-60); line-height: 1.8; max-width: 520px; margin-bottom: 32px; }
+
+/* ── BUTTONS ── */
+.btn { padding: 12px 28px; font-size: 14px; border-radius: 2px; cursor: pointer; font-family: var(--sans); border: none; letter-spacing: 0.03em; transition: opacity 0.2s; }
+.btn-forest { background: var(--forest); color: #fff; }
+.btn-forest:hover { opacity: 0.85; }
+.btn-ghost { background: transparent; color: var(--ink-60); border: 0.5px solid var(--rule); }
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+.btn-sm { padding: 8px 18px; font-size: 12px; }
+.btn-full { width: 100%; padding: 12px; font-size: 13px; border-radius: 2px; cursor: pointer; border: none; font-family: var(--sans); }
+.btn-full-forest { background: var(--forest); color: #fff; }
+.btn-full-outline { background: transparent; border: 0.5px solid var(--ink); color: var(--ink); }
+
+/* ── HERO ── */
+.hero-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; min-height: calc(100vh - 52px); padding: 80px 60px; max-width: 1200px; margin: 0 auto; }
+.hero-kicker { font-size: 11px; letter-spacing: 0.2em; color: var(--ink-30); text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+.hero-kicker::before { content: ''; display: block; width: 24px; height: 1px; background: var(--ink-30); }
+.hero-title { font-family: var(--serif); font-size: 64px; font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; }
+.hero-title .red { color: var(--red); display: block; }
+.hero-frags { display: flex; border: 0.5px solid var(--rule); border-radius: 3px; overflow: hidden; margin: 24px 0; }
+.hf { flex: 1; padding: 12px 14px; border-right: 0.5px solid var(--rule); background: var(--paper-dark); }
+.hf:last-child { border-right: none; }
+.hf-act { font-size: 13px; color: var(--ink-60); margin-bottom: 2px; }
+.hf-trig { font-size: 11px; color: var(--ink-30); font-style: italic; }
+.hero-copy { font-size: 15px; color: var(--ink-60); line-height: 1.85; margin-bottom: 28px; }
+.hero-copy em { font-style: normal; color: var(--ink); }
+.hero-thesis { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--forest); line-height: 1.55; padding: 20px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 28px; }
+.hero-ctas { display: flex; gap: 12px; }
+
+/* admission letter */
+.letter { background: #fff; border: 0.5px solid var(--rule); border-radius: 3px; padding: 36px; position: relative; box-shadow: 0 2px 40px rgba(28,43,26,0.07); transform: rotate(1deg); }
+.letter::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, var(--forest) 0, var(--forest) 8px, var(--gold) 8px, var(--gold) 16px); }
+.letter-hd { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 0.5px solid var(--rule); }
+.letter-school { font-family: var(--serif); font-size: 13px; color: var(--ink-60); line-height: 1.5; }
+.letter-school strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 2px; }
+.letter-seal { width: 60px; height: 60px; border: 2px solid var(--red); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--red); opacity: 0.7; flex-shrink: 0; }
+.letter-seal-main { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1; }
+.letter-seal-sub { font-size: 8px; letter-spacing: 0.05em; margin-top: 2px; }
+.letter-body { font-size: 13px; color: var(--ink-60); line-height: 1.9; margin-bottom: 20px; }
+.letter-body em { font-style: normal; color: var(--ink); }
+.letter-courses { background: var(--paper); border: 0.5px solid var(--rule); border-radius: 2px; padding: 14px 18px; margin-bottom: 22px; }
+.lc-label { font-size: 10px; letter-spacing: 0.12em; color: var(--ink-30); text-transform: uppercase; margin-bottom: 10px; }
+.lc-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 0.5px dashed var(--rule); font-size: 13px; }
+.lc-row:last-child { border-bottom: none; }
+.lc-num { font-family: var(--mono); font-size: 11px; color: var(--ink-30); width: 20px; }
+.lc-name { flex: 1; font-weight: 500; }
+.lc-tag { font-size: 10px; padding: 2px 7px; border-radius: 2px; background: var(--red-bg); color: var(--red); border: 0.5px solid #f0c4be; }
+.letter-ft { display: flex; justify-content: space-between; align-items: flex-end; }
+.letter-date { font-size: 11px; color: var(--ink-30); font-family: var(--mono); }
+.letter-sig { text-align: right; }
+.sig-org { font-size: 11px; color: var(--ink-60); margin-bottom: 3px; }
+.sig-name { font-family: var(--serif); font-size: 15px; color: var(--forest); border-bottom: 1px solid var(--ink-30); padding-bottom: 2px; }
+
+/* ── WHY SCHOOL ── */
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.cc { border-radius: 3px; padding: 20px; }
+.cc.bad { background: var(--paper-dark); border: 0.5px solid var(--rule); }
+.cc.good { background: var(--forest); }
+.cc-label { font-size: 10px; letter-spacing: 0.1em; margin-bottom: 12px; }
+.cc.bad .cc-label { color: var(--ink-30); }
+.cc.good .cc-label { color: rgba(255,255,255,0.3); }
+.cc-item { font-size: 13px; display: flex; gap: 8px; margin-bottom: 4px; line-height: 1.5; }
+.cc.bad .cc-item { color: var(--ink-60); }
+.cc.good .cc-item { color: rgba(255,255,255,0.85); }
+.why-note { background: var(--forest-light); border: 0.5px solid #c0d4c8; border-radius: 3px; padding: 16px 20px; font-size: 13px; color: var(--ink-60); line-height: 1.75; }
+.why-note strong { color: var(--forest); display: block; margin-bottom: 4px; }
+
+/* ── COURSE TABLE ── */
+.ct-wrap { border: 0.5px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.ct-head { background: var(--forest); display: grid; grid-template-columns: 52px 1fr 1fr 100px; padding: 10px 24px; font-size: 10px; letter-spacing: 0.12em; color: rgba(255,255,255,0.35); gap: 16px; }
+.ct-row { display: grid; grid-template-columns: 52px 1fr 1fr 100px; padding: 18px 24px; border-bottom: 0.5px solid var(--rule); align-items: center; gap: 16px; background: #fff; transition: background 0.12s; cursor: pointer; }
+.ct-row:last-child { border-bottom: none; }
+.ct-row:hover { background: var(--forest-light); }
+.ct-row.elective { background: var(--paper); opacity: 0.65; }
+.ct-num { font-family: var(--mono); font-size: 12px; color: var(--ink-30); }
+.ct-name { font-size: 15px; font-weight: 500; }
+.ct-why { font-size: 13px; color: var(--ink-60); }
+.ct-badge { font-size: 10px; padding: 3px 10px; border-radius: 2px; font-weight: 500; white-space: nowrap; justify-self: start; }
+.badge-req { background: var(--red-bg); color: var(--red); border: 0.5px solid #f0c4be; }
+.badge-opt { background: var(--paper); color: var(--ink-30); border: 0.5px solid var(--rule); }
+
+/* ── JOURNEY ── */
+.journey-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; margin-top: 8px; }
+.journey-row::before { content: ''; position: absolute; top: 27px; left: calc(10% + 18px); right: calc(10% + 18px); height: 1px; background: repeating-linear-gradient(90deg, var(--rule) 0, var(--rule) 6px, transparent 6px, transparent 12px); }
+.js { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 10px; position: relative; z-index: 1; }
+.js-dot { width: 54px; height: 54px; border-radius: 50%; border: 1.5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 13px; font-weight: 600; background: var(--paper); margin-bottom: 14px; flex-shrink: 0; }
+.js-dot.active { background: var(--forest); border-color: var(--forest); color: #fff; }
+.js-action { font-size: 14px; font-weight: 500; margin-bottom: 5px; line-height: 1.35; }
+.js-desc { font-size: 12px; color: var(--ink-60); line-height: 1.5; margin-bottom: 6px; }
+.js-tag { font-size: 10px; padding: 2px 8px; border-radius: 2px; border: 0.5px solid var(--rule); color: var(--ink-30); }
+
+/* ── MECHANISM GRID ── */
+.mech-4-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 20px;
+}
+/* each mech card */
+.mc {
+  background: #fff;
+  border: 0.5px solid var(--rule);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.mc-hd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px 16px;
+  border-bottom: 0.5px solid var(--rule);
+}
+.mc-icon { width: 40px; height: 40px; border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.mc-meta { font-size: 10px; color: var(--ink-30); letter-spacing: 0.06em; margin-bottom: 3px; }
+.mc-title { font-size: 16px; font-weight: 500; }
+.mc-body { padding: 20px 24px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.mc-desc { font-size: 13px; color: var(--ink-60); line-height: 1.75; }
+.mc-hook { font-size: 13px; color: var(--ink); background: var(--paper); padding: 10px 14px; border-left: 2px solid var(--forest); line-height: 1.6; border-radius: 0 2px 2px 0; }
+
+/* mechanism 01: course table mini */
+.mini-ct { border: 0.5px solid var(--rule); border-radius: 2px; overflow: hidden; font-size: 12px; }
+.mini-ct-head { background: var(--forest); padding: 6px 14px; font-size: 10px; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); display: grid; grid-template-columns: 28px 1fr 50px; gap: 8px; }
+.mini-ct-row { display: grid; grid-template-columns: 28px 1fr 50px; gap: 8px; padding: 10px 14px; border-bottom: 0.5px solid var(--rule); align-items: center; background: var(--paper); }
+.mini-ct-row:last-child { border-bottom: none; }
+.mini-ct-num { font-family: var(--mono); font-size: 10px; color: var(--ink-30); }
+.mini-ct-name { font-size: 13px; font-weight: 500; }
+.mini-ct-tag { font-size: 10px; padding: 2px 6px; border-radius: 2px; background: var(--red-bg); color: var(--red); border: 0.5px solid #f0c4be; text-align: center; }
+
+/* mechanism 02: test widget */
+.test-widget { background: var(--paper); border: 0.5px solid var(--rule); border-radius: 3px; padding: 18px; }
+.t-prog { display: flex; gap: 3px; margin-bottom: 14px; }
+.t-dot { height: 3px; flex: 1; background: var(--rule); border-radius: 2px; }
+.t-dot.done { background: var(--forest); }
+.t-q { font-size: 14px; font-weight: 500; margin-bottom: 12px; line-height: 1.45; }
+.t-opts { display: flex; flex-direction: column; gap: 7px; }
+.t-opt { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 0.5px solid var(--rule); border-radius: 3px; cursor: pointer; font-size: 12px; background: #fff; transition: all 0.12s; }
+.t-opt:hover { border-color: var(--forest); }
+.t-opt.sel { border-color: var(--forest); background: var(--forest); color: #fff; }
+.t-circle { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.t-opt.sel .t-circle::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+.t-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+.t-hint { font-size: 11px; color: var(--ink-30); }
+
+.result-widget { display: none; }
+.result-widget.show { display: block; }
+.rw-head { background: var(--forest); padding: 14px 18px; border-radius: 3px 3px 0 0; }
+.rw-label { font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 0.12em; margin-bottom: 3px; }
+.rw-name { font-family: var(--serif); font-size: 16px; color: #fff; font-weight: 600; }
+.rw-body { border: 0.5px solid var(--rule); border-top: none; border-radius: 0 0 3px 3px; background: #fff; }
+.rw-row { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-bottom: 0.5px solid var(--rule); }
+.rw-row:last-of-type { border-bottom: none; }
+.rw-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.rw-course { font-size: 12px; flex: 1; }
+.rw-status { font-size: 10px; padding: 2px 7px; border-radius: 2px; }
+.sw-red { background: var(--red-bg); color: var(--red); }
+.sw-gold { background: var(--gold-bg); color: var(--gold); }
+.sw-green { background: var(--forest-light); color: var(--forest); }
+.rw-cta { padding: 12px 16px; border-top: 0.5px solid var(--rule); display: flex; flex-direction: column; gap: 7px; }
+
+/* mechanism 03: attendance full-width */
+.mc.mc-attendance {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex-direction: unset;
+}
+.mc-attendance .mc-left {
+  border-right: 0.5px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+.mc-attendance .mc-right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* attendance widget */
+.att-widget { background: var(--forest); border-radius: 3px; padding: 24px; }
+.att-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+.att-streak { font-family: var(--serif); font-size: 48px; font-weight: 700; color: #fff; line-height: 1; }
+.att-streak span { font-size: 15px; font-weight: 400; opacity: 0.5; margin-left: 3px; }
+.att-streak-lbl { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+.att-rate { font-family: var(--serif); font-size: 24px; font-weight: 600; color: #fff; line-height: 1; text-align: right; }
+.att-rate-lbl { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 3px; text-align: right; }
+.att-grid-lbls { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; margin-bottom: 4px; }
+.att-day-lbl { font-size: 9px; color: rgba(255,255,255,0.3); text-align: center; }
+.att-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 3px; margin-bottom: 16px; }
+.att-d { aspect-ratio: 1; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; }
+.att-d.done { background: rgba(255,255,255,0.9); color: var(--forest); }
+.att-d.today { background: transparent; border: 1.5px solid rgba(255,255,255,0.65); color: rgba(255,255,255,0.9); animation: att-pulse 2s ease-in-out infinite; }
+@keyframes att-pulse { 0%,100%{border-color:rgba(255,255,255,0.65)} 50%{border-color:rgba(255,255,255,0.2)} }
+.att-d.miss { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.2); }
+.att-d.future { background: transparent; }
+.att-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.att-action { font-size: 11px; padding: 6px 12px; border: 0.5px solid rgba(255,255,255,0.2); border-radius: 2px; cursor: pointer; color: rgba(255,255,255,0.55); background: transparent; transition: all 0.12s; font-family: var(--sans); }
+.att-action:hover { border-color: rgba(255,255,255,0.55); color: rgba(255,255,255,0.9); }
+.att-action.active { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.45); color: #fff; }
+.att-btn { width: 100%; padding: 11px; background: rgba(255,255,255,0.1); border: 0.5px solid rgba(255,255,255,0.22); border-radius: 2px; color: #fff; font-size: 13px; font-family: var(--sans); cursor: pointer; letter-spacing: 0.03em; transition: background 0.15s; }
+.att-btn:hover { background: rgba(255,255,255,0.18); }
+.att-btn.done-state { background: rgba(255,255,255,0.18); }
+
+/* milestone strip */
+.milestone-strip { display: flex; gap: 8px; }
+.ms { flex: 1; text-align: center; padding: 12px 6px; border-radius: 3px; border: 0.5px solid var(--rule); background: var(--paper); }
+.ms.done { background: var(--forest); border-color: var(--forest); }
+.ms.next { border: 1.5px solid var(--forest); background: var(--forest-light); }
+.ms-n { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--ink-30); }
+.ms.done .ms-n { color: rgba(255,255,255,0.9); }
+.ms.next .ms-n { color: var(--forest); }
+.ms-lbl { font-size: 10px; color: var(--ink-30); margin-top: 2px; }
+.ms.done .ms-lbl { color: rgba(255,255,255,0.4); }
+.ms-rew { font-size: 10px; color: var(--ink-30); margin-top: 3px; }
+.ms.done .ms-rew { color: rgba(255,255,255,0.55); }
+.ms.next .ms-rew { color: var(--red); font-weight: 500; }
+.ms-note { font-size: 12px; color: var(--ink-60); background: var(--paper-dark); padding: 10px 14px; border-left: 2px solid var(--forest); border-radius: 0 3px 3px 0; line-height: 1.65; }
+
+/* group widget */
+.group-wrap { display: flex; flex-direction: column; gap: 14px; }
+.group-widget { border: 0.5px solid var(--rule); border-radius: 3px; overflow: hidden; background: var(--paper); }
+.gw-hd { background: var(--ink); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+.gw-hd-title { font-size: 13px; color: #fff; font-weight: 500; }
+.gw-hd-prize { font-size: 11px; color: rgba(255,255,255,0.4); }
+.gw-member { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 0.5px solid var(--rule); background: #fff; }
+.gw-member:last-of-type { border-bottom: none; }
+.gw-av { width: 34px; height: 34px; border-radius: 50%; background: var(--forest); display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; flex-shrink: 0; }
+.gw-av.me { background: var(--red); }
+.gw-av.empty { background: transparent; border: 1.5px dashed var(--rule); color: var(--ink-30); font-size: 16px; }
+.gw-name { font-size: 13px; font-weight: 500; flex: 1; }
+.gw-name.pending { color: var(--ink-30); font-weight: 400; font-style: italic; font-size: 12px; }
+.gw-days { font-size: 12px; color: var(--ink-60); white-space: nowrap; }
+.gw-days strong { color: var(--ink); }
+.gw-mini { display: flex; gap: 2px; margin-left: 6px; }
+.gwm { width: 9px; height: 9px; border-radius: 2px; }
+.gwm.d { background: var(--forest); }
+.gwm.e { background: var(--rule); }
+.gw-ft { background: var(--paper); padding: 10px 18px; border-top: 0.5px solid var(--rule); font-size: 12px; color: var(--ink-60); line-height: 1.6; }
+.gw-ft strong { color: var(--ink); }
+.gw-ft .prize { color: var(--red); font-weight: 500; }
+.gw-invite { width: calc(100% - 36px); margin: 12px 18px 14px; padding: 10px; border: 0.5px solid var(--ink); border-radius: 2px; background: transparent; font-size: 12px; font-family: var(--sans); cursor: pointer; transition: all 0.15s; color: var(--ink); }
+.gw-invite:hover { background: var(--ink); color: #fff; }
+.group-insight { background: var(--paper-dark); border: 0.5px solid var(--rule); border-radius: 3px; padding: 18px; font-size: 12px; color: var(--ink-60); line-height: 1.75; }
+.group-insight .quote { font-family: var(--serif); font-size: 14px; color: var(--ink); margin-bottom: 8px; line-height: 1.5; border-left: 2px solid var(--rule); padding-left: 12px; }
+
+/* mechanism 04: banner */
+.mc-banner {
+  grid-column: span 2;
+  background: var(--forest);
+  flex-direction: row;
+}
+.mc-banner .mc-hd { border-bottom: none; border-right: 0.5px solid rgba(255,255,255,0.1); padding: 28px 32px; flex-direction: column; align-items: flex-start; width: 280px; flex-shrink: 0; }
+.mc-banner .mc-meta { color: rgba(255,255,255,0.3); }
+.mc-banner .mc-title { color: #fff; font-family: var(--serif); font-size: 20px; line-height: 1.3; margin-top: 6px; }
+.mc-banner .mc-body { padding: 28px 32px; flex-direction: row; gap: 12px; flex-wrap: wrap; align-content: flex-start; }
+.mc-banner .mc-desc { color: rgba(255,255,255,0.55); font-size: 13px; width: 100%; }
+.banner-hook { font-size: 12px; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.07); padding: 9px 14px; border-left: 2px solid rgba(255,255,255,0.25); line-height: 1.6; border-radius: 0 2px 2px 0; flex: 1; min-width: 200px; }
+
+/* ── INFRASTRUCTURE ── */
+.infra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+
+/* credit */
+.credit-earn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.ci { background: #fff; border: 0.5px solid var(--rule); border-radius: 3px; padding: 14px 12px; display: flex; align-items: flex-start; gap: 10px; }
+.ci-ico { width: 30px; height: 30px; background: var(--paper); border-radius: 2px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.ci-title { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.ci-pts { font-size: 11px; color: var(--ink-30); }
+.exchange-card { background: #fff; border: 0.5px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.ex-hd { padding: 12px 18px; border-bottom: 0.5px solid var(--rule); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-30); text-transform: uppercase; }
+.ex-row { display: flex; justify-content: space-between; padding: 11px 18px; border-bottom: 0.5px solid var(--rule); font-size: 13px; }
+.ex-row:last-child { border-bottom: none; }
+.ex-row.hl { background: var(--forest-light); }
+.ex-pts { color: var(--red); font-weight: 500; font-size: 12px; }
+
+/* report card */
+.report { background: #fff; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; position: relative; }
+.report::after { content: '已认证'; position: absolute; top: 26px; right: -24px; background: var(--red); color: #fff; font-size: 10px; padding: 3px 30px; letter-spacing: 0.08em; transform: rotate(45deg); }
+.rp-hd { background: var(--forest); padding: 24px 28px; display: flex; justify-content: space-between; align-items: flex-end; }
+.rp-school-label { font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; margin-bottom: 4px; }
+.rp-title { font-family: var(--serif); font-size: 22px; color: #fff; font-weight: 700; }
+.rp-period { font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px; font-family: var(--mono); }
+.rp-grade-lbl { font-size: 10px; color: rgba(255,255,255,0.35); text-align: right; margin-bottom: 4px; }
+.rp-grade { font-family: var(--serif); font-size: 30px; font-weight: 700; color: #fff; line-height: 1; }
+.rp-row { display: grid; grid-template-columns: 1fr 56px 90px; align-items: center; padding: 13px 28px; border-bottom: 0.5px solid var(--rule); gap: 12px; }
+.rp-row:last-of-type { border-bottom: none; }
+.rp-course { font-size: 14px; }
+.rp-score { font-size: 15px; font-weight: 600; text-align: center; }
+.rp-badge { font-size: 11px; padding: 3px 10px; border-radius: 2px; text-align: center; }
+.rp-ft { background: var(--paper); padding: 13px 28px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-60); border-top: 0.5px solid var(--rule); }
+
+/* ── LONGEVITY ── */
+.lg-card { background: var(--forest); border-radius: 3px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.lg-title { font-family: var(--serif); font-size: 26px; color: #fff; line-height: 1.35; margin-bottom: 12px; }
+.lg-sub { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.8; }
+.lg-items { display: flex; flex-direction: column; gap: 10px; }
+.lg-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.1); border-radius: 2px; }
+.lg-tag { font-size: 10px; padding: 2px 7px; border-radius: 2px; border: 0.5px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.4); white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+.lg-text { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+/* ── INSIGHTS ── */
+.insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.insight-card { background: #fff; border: 0.5px solid var(--rule); border-radius: 3px; overflow: hidden; }
+.insight-hd { display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px 16px; border-bottom: 0.5px solid var(--rule); }
+.insight-num { font-family: var(--serif); font-size: 40px; font-weight: 700; color: var(--paper-dark); line-height: 1; flex-shrink: 0; }
+.insight-label { font-size: 10px; letter-spacing: 0.12em; color: var(--ink-30); text-transform: uppercase; margin-bottom: 4px; }
+.insight-title { font-size: 15px; font-weight: 500; line-height: 1.4; }
+.insight-body { padding: 16px 24px 20px; display: flex; flex-direction: column; gap: 14px; }
+.insight-pt { padding-bottom: 14px; border-bottom: 0.5px solid var(--rule); }
+.insight-pt:last-child { padding-bottom: 0; border-bottom: none; }
+.insight-pt-title { font-size: 12px; font-weight: 500; margin-bottom: 5px; }
+.insight-pt-desc { font-size: 12px; color: var(--ink-60); line-height: 1.8; }
+.insight-pt-desc em { font-style: normal; color: var(--ink); }
+
+/* ── FOOTER ── */
+.footer { background: var(--ink); padding: 56px 60px 36px; }
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 48px; padding-bottom: 36px; border-bottom: 0.5px solid #2a2a2a; margin-bottom: 28px; }
+.ft-brand-name { font-family: var(--serif); font-size: 20px; color: #fff; margin-bottom: 8px; }
+.ft-brand-sub { font-size: 12px; color: #666; line-height: 1.75; }
+.ft-col-title { font-size: 10px; letter-spacing: 0.12em; color: #444; text-transform: uppercase; margin-bottom: 14px; }
+.ft-item { font-size: 12px; color: #666; margin-bottom: 7px; cursor: pointer; transition: color 0.15s; }
+.ft-item:hover { color: #aaa; }
+.footer-bottom { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; font-size: 11px; color: #3a3a3a; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-logo">京东健康营养学院</div>
+  <nav class="topbar-nav">
+    <a href="#">课程体系</a>
+    <a href="#">出勤记录</a>
+    <a href="#">测评入口</a>
+    <a href="#">我的小组</a>
+    <a href="#">学分中心</a>
+  </nav>
+  <button class="topbar-cta">进入会场</button>
+</header>
+
+<!-- HERO -->
+<section style="background:var(--paper); border-bottom:0.5px solid var(--rule);">
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <p class="hero-kicker">京东健康营养学院 · 2025 学年</p>
+      <h1 class="hero-title">不缺意愿，<br>缺的是<br><span class="red">不费力的秩序。</span></h1>
+      <div class="hero-frags">
+        <div class="hf"><div class="hf-act">健身</div><div class="hf-trig">看心情</div></div>
+        <div class="hf"><div class="hf-act">早饭</div><div class="hf-trig">靠提醒</div></div>
+        <div class="hf"><div class="hf-act">睡觉</div><div class="hf-trig">靠褪黑素</div></div>
+        <div class="hf" style="border-right:none"><div class="hf-act">保健品</div><div class="hf-trig">想起来才吃</div></div>
+      </div>
+      <p class="hero-copy">每一个健康行为，都活在某一次突发的决心里。不是不想——是<em>没有形成节律</em>。就像三餐不需要每天重新决策，基础营养也应该成为<em>不需要每天重新判断的事</em>。</p>
+      <div class="hero-thesis">「必修课」给的正是这种秩序感：有哪几样、为什么是这几样、从今天开始把这几样稳定下来。</div>
+      <div class="hero-ctas">
+        <button class="btn btn-forest">领取我的专属课表</button>
+        <button class="btn btn-ghost">了解更多 →</button>
+      </div>
+    </div>
+    <div>
+      <div class="letter">
+        <div class="letter-hd">
+          <div class="letter-school"><strong>京东健康营养学院</strong>JD HEALTH NUTRITION ACADEMY</div>
+          <div class="letter-seal"><div class="letter-seal-main">京健</div><div class="letter-seal-sub">2025学年</div></div>
+        </div>
+        <p class="letter-body">同学，你好。<br><br>经营养学院专家委员会评估，本学年为你开设<em>基础营养必修课表</em>。四门必修课已为你预排好优先级，随时可以开始出勤。选修课可在必修课稳定后按需选择。</p>
+        <div class="letter-courses">
+          <p class="lc-label">本学年必修课程</p>
+          <div class="lc-row"><span class="lc-num">01</span><span class="lc-name">维矿基础</span><span class="lc-tag">必修</span></div>
+          <div class="lc-row"><span class="lc-num">02</span><span class="lc-name">骨骼健康</span><span class="lc-tag">必修</span></div>
+          <div class="lc-row"><span class="lc-num">03</span><span class="lc-name">心脑健康</span><span class="lc-tag">必修</span></div>
+          <div class="lc-row"><span class="lc-num">04</span><span class="lc-name">肠道健康</span><span class="lc-tag">必修</span></div>
+        </div>
+        <div class="letter-ft">
+          <span class="letter-date">2025.03.01</span>
+          <div class="letter-sig"><div class="sig-org">京东健康营养学院</div><div class="sig-name">营养学院教务处</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="perforated"></div>
+
+<!-- WHY SCHOOL -->
+<section class="page-sec on-white">
+  <div class="wrap">
+    <div class="two-col center">
+      <div>
+        <p class="kicker">概念推导</p>
+        <h2 class="sec-title">为什么不是清单，而是课表？</h2>
+        <p class="sec-desc" style="margin-bottom:20px">课表给的是优先级已经排好的秩序感——照着来就好，不需要每次重新决策。</p>
+        <div class="why-note"><strong>洞察落点</strong>品牌做的不是制造焦虑，而是帮用户建立一套可以自动运转的秩序——必修课稳住了，每天的营养决策就不需要再发生。</div>
+      </div>
+      <div>
+        <div class="compare-grid">
+          <div class="cc bad"><p class="cc-label">清单思维</p><div class="cc-item"><span>–</span><span>信息越来越多</span></div><div class="cc-item"><span>–</span><span>没有优先级</span></div><div class="cc-item"><span>–</span><span>每次重新判断</span></div><div class="cc-item"><span>–</span><span>选择越多越累</span></div></div>
+          <div class="cc good"><p class="cc-label">课表思维</p><div class="cc-item"><span>+</span><span>必修先稳住</span></div><div class="cc-item"><span>+</span><span>优先级已定好</span></div><div class="cc-item"><span>+</span><span>不需要再决策</span></div><div class="cc-item"><span>+</span><span>选修按需加</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="perforated"></div>
+
+<!-- COURSE TABLE -->
+<section class="page-sec on-paper">
+  <div class="wrap">
+    <p class="kicker">会场核心 · 课程体系</p>
+    <h2 class="sec-title">全民基础营养课表</h2>
+    <p class="sec-desc">先把必修课稳住，选修课才有意义</p>
+    <div class="ct-wrap">
+      <div class="ct-head"><span>编号</span><span>课程名称</span><span>为什么绕不开</span><span>性质</span></div>
+      <div class="ct-row"><span class="ct-num">01</span><span class="ct-name">维矿基础</span><span class="ct-why">每天都吃饭，为什么还可能缺？</span><span class="ct-badge badge-req">必修</span></div>
+      <div class="ct-row"><span class="ct-num">02</span><span class="ct-name">骨骼健康</span><span class="ct-why">不只是爸妈的事，越早越主动</span><span class="ct-badge badge-req">必修</span></div>
+      <div class="ct-row"><span class="ct-num">03</span><span class="ct-name">心脑健康</span><span class="ct-why">还年轻，为什么也值得提前预习</span><span class="ct-badge badge-req">必修</span></div>
+      <div class="ct-row"><span class="ct-num">04</span><span class="ct-name">肠道健康</span><span class="ct-why">偶尔不舒服，其实值得日常关注</span><span class="ct-badge badge-req">必修</span></div>
+      <div class="ct-row elective"><span class="ct-num">+</span><span class="ct-name" style="color:var(--ink-60)">护眼 / 睡眠 / 运动 / 美容…</span><span class="ct-why">基础稳了之后，按需加修</span><span class="ct-badge badge-opt">选修</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="perforated"></div>
+
+<!-- JOURNEY -->
+<section class="page-sec on-white">
+  <div class="wrap">
+    <p class="kicker">会场动线</p>
+    <h2 class="sec-title">进场之后怎么走</h2>
+    <p class="sec-desc">参与不需要先购买——测评、出勤打卡都可以开始，自然引导到选购</p>
+    <div class="journey-row">
+      <div class="js"><div class="js-dot active">测</div><div class="js-action">完成不偏科测试</div><div class="js-desc">5题生成专属课表</div><span class="js-tag">免费参与</span></div>
+      <div class="js"><div class="js-dot">领</div><div class="js-action">领取专属课表</div><div class="js-desc">了解哪几科需要关注，直链推荐</div><span class="js-tag">课表 → 产品</span></div>
+      <div class="js"><div class="js-dot">勤</div><div class="js-action">开始出勤打卡</div><div class="js-desc">今天做了就算，轻轻记一下</div><span class="js-tag">无门槛开始</span></div>
+      <div class="js"><div class="js-dot">组</div><div class="js-action">邀朋友结伴出勤</div><div class="js-desc">互相可见，全组满21天有大奖</div><span class="js-tag">可选 · 更有趣</span></div>
+      <div class="js"><div class="js-dot">奖</div><div class="js-action">个人 + 小组双轨奖</div><div class="js-desc">个人积学分；全组达成共同免单</div><span class="js-tag">都有奖励</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="perforated"></div>
+
+<!-- FOUR MECHANISMS -->
+<section class="page-sec on-paper">
+  <div class="wrap">
+    <p class="kicker">会场玩法</p>
+    <h2 class="sec-title">四大核心机制</h2>
+    <p class="sec-desc" style="margin-bottom:32px">所有互动在会场内完成，每个机制自包含</p>
+
+    <div class="mech-4-grid">
+
+      <!-- 01 课表 -->
+      <div class="mc">
+        <div class="mc-hd">
+          <div class="mc-icon" style="background:var(--red-bg)">📋</div>
+          <div><div class="mc-meta">机制 01 · 内容锚点</div><div class="mc-title">发布《全民基础营养课表》</div></div>
+        </div>
+        <div class="mc-body">
+          <p class="mc-desc">联合专家发布三级课表：公共必修课 → 分龄加修课 → 兴趣选修课。课表是首屏内容锚点，自带「这学期该选哪几门」的话题性。</p>
+          <div class="mini-ct">
+            <div class="mini-ct-head"><span>No.</span><span>课程</span><span>性质</span></div>
+            <div class="mini-ct-row"><span class="mini-ct-num">01</span><span class="mini-ct-name">维矿基础</span><span class="mini-ct-tag">必修</span></div>
+            <div class="mini-ct-row"><span class="mini-ct-num">02</span><span class="mini-ct-name">骨骼健康</span><span class="mini-ct-tag">必修</span></div>
+            <div class="mini-ct-row"><span class="mini-ct-num">03</span><span class="mini-ct-name">心脑健康</span><span class="mini-ct-tag">必修</span></div>
+            <div class="mini-ct-row"><span class="mini-ct-num">04</span><span class="mini-ct-name">肠道健康</span><span class="mini-ct-tag">必修</span></div>
+            <div class="mini-ct-row" style="opacity:0.5"><span class="mini-ct-num">+</span><span class="mini-ct-name" style="color:var(--ink-60)">护眼 / 睡眠 / 运动…</span><span style="font-size:10px;color:var(--ink-30)">选修</span></div>
+          </div>
+          <div class="mc-hook">「新学期先别急着选课，基础四科先排上」</div>
+        </div>
+      </div>
+
+      <!-- 02 测评 -->
+      <div class="mc">
+        <div class="mc-hd">
+          <div class="mc-icon" style="background:var(--gold-bg)">🎯</div>
+          <div><div class="mc-meta">机制 02 · 转化入口</div><div class="mc-title">营养不偏科测试</div></div>
+        </div>
+        <div class="mc-body">
+          <p class="mc-desc">5道生活习惯题生成专属课表，直接承接产品推荐区。结果以课表呈现，降低焦虑感。另设熬夜党 / 孕期 / 健身等场景版本。</p>
+          <div class="test-widget" id="test-widget">
+            <div class="t-prog"><div class="t-dot done"></div><div class="t-dot done"></div><div class="t-dot done"></div><div class="t-dot"></div><div class="t-dot"></div></div>
+            <p class="t-q">你平时三餐规律吗？</p>
+            <div class="t-opts">
+              <div class="t-opt" onclick="selOpt(this)"><span class="t-circle"></span>基本规律，一日三餐</div>
+              <div class="t-opt" onclick="selOpt(this)"><span class="t-circle"></span>有时会跳过早餐或晚餐</div>
+              <div class="t-opt" onclick="selOpt(this)"><span class="t-circle"></span>经常外卖，饮食不规律</div>
+            </div>
+            <div class="t-nav"><span class="t-hint">第 3 题，共 5 题</span><button class="btn btn-forest btn-sm" onclick="showRes()">下一题 →</button></div>
+          </div>
+          <div class="result-widget" id="result-widget">
+            <div class="rw-head"><p class="rw-label">YOUR NUTRITION PLAN</p><p class="rw-name">你的基础营养课表</p></div>
+            <div class="rw-body">
+              <div class="rw-row"><div class="rw-dot" style="background:var(--red)"></div><span class="rw-course">维矿基础</span><span class="rw-status sw-red">重点关注</span></div>
+              <div class="rw-row"><div class="rw-dot" style="background:var(--gold)"></div><span class="rw-course">肠道健康</span><span class="rw-status sw-gold">建议加修</span></div>
+              <div class="rw-row"><div class="rw-dot" style="background:var(--forest)"></div><span class="rw-course">骨骼健康</span><span class="rw-status sw-green">稳步推进</span></div>
+              <div class="rw-row"><div class="rw-dot" style="background:#5a3d8a"></div><span class="rw-course">心脑健康</span><span class="rw-status" style="background:#f0edf7;color:#5a3d8a">提前预习</span></div>
+              <div class="rw-cta"><button class="btn-full btn-full-forest">查看推荐，开始出勤</button><button class="btn-full btn-full-outline" style="margin-top:6px">分享我的课表</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 出勤 — full width, left: desc+milestone+group / right: widget -->
+      <div class="mc mc-attendance">
+        <div class="mc-left">
+          <div class="mc-hd" style="border-bottom:0.5px solid var(--rule); border-right:none;">
+            <div class="mc-icon" style="background:var(--forest-light)">📅</div>
+            <div><div class="mc-meta">机制 03 · 习惯养成</div><div class="mc-title">每日出勤记录</div></div>
+          </div>
+          <div class="mc-body" style="flex-direction:column; gap:20px;">
+            <p class="mc-desc">今天吃了维矿、补了钙、做了健康记录，轻轻一点就算今日出勤。<strong style="font-weight:500;color:var(--ink)">个人出勤每天积学分</strong>，可兑换优惠券和试用装；邀朋友三人成组，全员满 21 天额外解锁共同免单。</p>
+
+            <div>
+              <div style="font-size:11px;color:var(--ink-30);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">出勤里程碑</div>
+              <div class="milestone-strip">
+                <div class="ms done"><div class="ms-n">7</div><div class="ms-lbl">天</div><div class="ms-rew">✓ 优惠券</div></div>
+                <div class="ms done"><div class="ms-n">14</div><div class="ms-lbl">天</div><div class="ms-rew">✓ 试用装</div></div>
+                <div class="ms next"><div class="ms-n">21</div><div class="ms-lbl">天</div><div class="ms-rew">🎁 免单</div></div>
+                <div class="ms"><div class="ms-n">90</div><div class="ms-lbl">天</div><div class="ms-rew">🏆 证书</div></div>
+              </div>
+              <div class="ms-note" style="margin-top:10px">已出勤 12 天——这时候断，比从没开始还难受</div>
+            </div>
+
+            <div class="group-wrap">
+              <div style="font-size:11px;color:var(--ink-30);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">结伴出勤（可选）</div>
+              <div class="group-widget">
+                <div class="gw-hd"><span class="gw-hd-title">我的学习小组</span><span class="gw-hd-prize">全员 21 天 · 共同免单</span></div>
+                <div class="gw-member"><div class="gw-av me">我</div><span class="gw-name">我</span><span class="gw-days">已出勤 <strong>12天</strong></span><div class="gw-mini"><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div><div class="gwm e"></div></div></div>
+                <div class="gw-member"><div class="gw-av">李</div><span class="gw-name">李晓</span><span class="gw-days">已出勤 <strong>18天</strong></span><div class="gw-mini"><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div><div class="gwm d"></div></div></div>
+                <div class="gw-member"><div class="gw-av empty">+</div><span class="gw-name pending">等待第三位同学加入…</span></div>
+                <button class="gw-invite">邀请第三位同学 →</button>
+                <div class="gw-ft">还差 <strong>1人</strong> 开始计数 · 全员 21 天解锁 <span class="prize">共同免单</span><br><span style="color:var(--ink-30);font-size:11px">个人出勤照样积学分，组队是可选项</span></div>
+              </div>
+              <div class="group-insight">
+                <div class="quote">「帮我一起打满这学期好不好，咱们一起拿免单」</div>
+                被邀请方的动力不是自己的奖励，而是不想让朋友失去已经积累的天数。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mc-right">
+          <div class="mc-hd" style="border-bottom:0.5px solid var(--rule);">
+            <div style="font-size:12px;color:var(--ink-60)">出勤记录示意</div>
+          </div>
+          <div style="padding:20px 24px; flex:1;">
+            <div class="att-widget">
+              <div class="att-top">
+                <div><div class="att-streak">12<span>天</span></div><div class="att-streak-lbl">连续出勤</div></div>
+                <div><div class="att-rate">80%</div><div class="att-rate-lbl">本月出勤率</div></div>
+              </div>
+              <div class="att-grid-lbls"><span class="att-day-lbl">一</span><span class="att-day-lbl">二</span><span class="att-day-lbl">三</span><span class="att-day-lbl">四</span><span class="att-day-lbl">五</span><span class="att-day-lbl">六</span><span class="att-day-lbl">日</span></div>
+              <div class="att-grid" id="att-grid">
+                <div class="att-d done">1</div><div class="att-d done">2</div><div class="att-d done">3</div><div class="att-d done">4</div><div class="att-d done">5</div><div class="att-d done">6</div><div class="att-d done">7</div>
+                <div class="att-d done">8</div><div class="att-d done">9</div><div class="att-d done">10</div><div class="att-d done">11</div><div class="att-d done">12</div>
+                <div class="att-d today" id="today-cell">13</div>
+                <div class="att-d miss">14</div>
+                <div class="att-d future"></div><div class="att-d future"></div><div class="att-d future"></div><div class="att-d future"></div><div class="att-d future"></div><div class="att-d future"></div><div class="att-d future"></div>
+              </div>
+              <div class="att-actions">
+                <button class="att-action" onclick="this.classList.toggle('active')">💊 吃了维矿</button>
+                <button class="att-action" onclick="this.classList.toggle('active')">🦴 补了钙</button>
+                <button class="att-action" onclick="this.classList.toggle('active')">🌿 益生菌</button>
+                <button class="att-action" onclick="this.classList.toggle('active')">❤️ 护心</button>
+              </div>
+              <button class="att-btn" id="att-btn" onclick="doCheckin()">✓ 记录今日出勤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 班长 — full width banner -->
+      <div class="mc mc-banner">
+        <div class="mc-hd">
+          <div class="mc-icon" style="background:rgba(255,255,255,0.1)">🎖️</div>
+          <div><div class="mc-meta">机制 04 · 信任建立</div><div class="mc-title">班长划重点</div></div>
+        </div>
+        <div class="mc-body">
+          <p class="mc-desc">代言人担任「基础营养班长」，营养专家担任「授课老师」。内容嵌入各品类展区，讲的是「为什么这门课绕不开」，知识建立信任后自然承接产品推荐，不以推销为先。</p>
+          <div class="banner-hook">「明明每天都吃饭，为什么还可能缺维矿？」</div>
+          <div class="banner-hook">「骨骼健康，为什么不只是爸妈的事？」</div>
+          <div class="banner-hook">「还年轻，为什么也值得提前预习心脑健康？」</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="perforated"></div>
+
+<!-- INFRASTRUCTURE: 学分 + 成绩单 -->
+<section class="page-sec on-white">
+  <div class="wrap">
+    <p class="kicker">学院基础设施</p>
+    <h2 class="sec-title">学分体系 · 期末成绩单</h2>
+    <p class="sec-desc">每一个动作都有积累，每学期末沉淀成一张可分享的成绩单</p>
+    <div class="infra-grid">
+      <div>
+        <div style="font-size:12px;color:var(--ink-30);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px">学分怎么攒</div>
+        <div class="credit-earn-grid">
+          <div class="ci"><div class="ci-ico">✅</div><div><div class="ci-title">完成测评</div><div class="ci-pts">+50 学分</div></div></div>
+          <div class="ci"><div class="ci-ico">📅</div><div><div class="ci-title">每日出勤</div><div class="ci-pts">+10 学分/天</div></div></div>
+          <div class="ci"><div class="ci-ico">🛒</div><div><div class="ci-title">加购商品</div><div class="ci-pts">+30 学分/单</div></div></div>
+          <div class="ci"><div class="ci-ico">👥</div><div><div class="ci-title">邀请同学</div><div class="ci-pts">+80 学分/人</div></div></div>
+        </div>
+        <div class="exchange-card">
+          <div class="ex-hd">学分兑换</div>
+          <div class="ex-row"><span>100 元优惠券</span><span class="ex-pts">500 学分</span></div>
+          <div class="ex-row"><span>营养礼包试用装</span><span class="ex-pts">300 学分</span></div>
+          <div class="ex-row"><span>200 京豆</span><span class="ex-pts">200 学分</span></div>
+          <div class="ex-row hl"><span>全组 21 天共同免单 🎁</span><span class="ex-pts">出勤达成</span></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:12px;color:var(--ink-30);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px">期末成绩单</div>
+        <div class="report">
+          <div class="rp-hd">
+            <div><div class="rp-school-label">JINGDONG HEALTH NUTRITION ACADEMY</div><div class="rp-title">营养成绩单</div><div class="rp-period">2025-SPRING-SEMESTER</div></div>
+            <div><div class="rp-grade-lbl">综合评级</div><div class="rp-grade">良好</div></div>
+          </div>
+          <div class="rp-row"><span class="rp-course">维矿基础</span><span class="rp-score" style="color:var(--forest)">92</span><span class="rp-badge" style="background:var(--forest-light);color:var(--forest)">优秀</span></div>
+          <div class="rp-row"><span class="rp-course">骨骼健康</span><span class="rp-score" style="color:var(--gold)">78</span><span class="rp-badge" style="background:var(--gold-bg);color:var(--gold)">良好</span></div>
+          <div class="rp-row"><span class="rp-course">心脑健康</span><span class="rp-score" style="color:var(--gold)">74</span><span class="rp-badge" style="background:var(--gold-bg);color:var(--gold)">良好</span></div>
+          <div class="rp-row"><span class="rp-course">肠道健康</span><span class="rp-score" style="color:var(--red)">61</span><span class="rp-badge" style="background:var(--red-bg);color:var(--red)">待加强</span></div>
+          <div class="rp-ft"><span>下学期建议：<strong style="color:var(--ink)">重点补修肠道健康</strong></span><button class="btn btn-ghost btn-sm">分享成绩单</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="perforated"></div>
+
+<!-- LONGEVITY -->
+<section class="page-sec on-paper">
+  <div class="wrap">
+    <p class="kicker">长期价值</p>
+    <h2 class="sec-title">一套可以一直用的语言系统</h2>
+    <p class="sec-desc" style="margin-bottom:28px">任何时候想推新品类、做新节点，都能自然接进来</p>
+    <div class="lg-card">
+      <div><div class="lg-title">任何品类、任何节点，都能讲同一套话</div><div class="lg-sub">「营养学院」不是一次活动的包装。新品类上，说「开设一门新必修课」；新节点，说「本学期限时选修课」；品牌合作，说「XX 品牌赞助公开课」。每次传播都在沉淀同一个心智。</div></div>
+      <div class="lg-items">
+        <div class="lg-item"><span class="lg-tag">新品类</span><span class="lg-text">「护眼健康正式列入课表，本学期新增必修课」</span></div>
+        <div class="lg-item"><span class="lg-tag">季节节点</span><span class="lg-text">「春季限时开放：运动营养选修课」</span></div>
+        <div class="lg-item"><span class="lg-tag">品牌合作</span><span class="lg-text">「XX 品牌赞助本学期心脑健康公开课」</span></div>
+        <div class="lg-item"><span class="lg-tag">人群运营</span><span class="lg-text">「孕期营养特别班开课了」</span></div>
+        <div class="lg-item"><span class="lg-tag">大促节点</span><span class="lg-text">「双11 学期末大考：完成任务解锁期末礼包」</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="perforated"></div>
+
+<!-- TWO INSIGHTS -->
+<section class="page-sec on-white">
+  <div class="wrap">
+    <p class="kicker">延伸思考</p>
+    <h2 class="sec-title">两个跳出方案的洞察</h2>
+    <p class="sec-desc">就算这个方案不落地，这两个底层逻辑依然值得延续</p>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="insight-hd">
+          <div class="insight-num">01</div>
+          <div><div class="insight-label">底层逻辑</div><div class="insight-title">基础营养的核心命题，是创造不费力的秩序感</div></div>
+        </div>
+        <div class="insight-body">
+          <div class="insight-pt"><div class="insight-pt-title">健康意愿从来不是问题</div><div class="insight-pt-desc">用户知道健康重要。但「知道」不等于「发生」——缺的不是动机，是一个让行为<em>自然落地</em>的结构。就像三餐，你不会每天决策「今天要不要吃饭」，因为它已经是秩序的一部分。</div></div>
+          <div class="insight-pt"><div class="insight-pt-title">秩序感的设计要轻，不能重</div><div class="insight-pt-desc">一旦变成「任务」「必须」，秩序感就变成了负担感。好的设计是<em>嵌入已有节律</em>，而不是新建一条。基础营养的任何玩法都应该问：这是在嵌入，还是在叠加？</div></div>
+          <div class="insight-pt"><div class="insight-pt-title">秩序感可以体现在很多地方</div><div class="insight-pt-desc">不只是话语体系——每月固定补货提醒、跟早餐绑定的包装设计、「本月已保持了 xx 天」的反馈，都在强化<em>「这件事已经是你生活的一部分」</em>这个感知。</div></div>
+        </div>
+      </div>
+      <div class="insight-card">
+        <div class="insight-hd">
+          <div class="insight-num">02</div>
+          <div><div class="insight-label">行为机制</div><div class="insight-title">连续打卡的精髓：一旦开始就很难停，而且它是一种关系</div></div>
+        </div>
+        <div class="insight-body">
+          <div class="insight-pt"><div class="insight-pt-title">让人难以停下的是沉没成本，不是奖励</div><div class="insight-pt-desc">打了 12 天不会因为「还有 9 天有免单」才继续——而是因为<em>断掉 12 天太可惜了</em>。每多一天，放弃的代价就高一分。「断掉有损失」比「完成有奖励」更强，损失厌恶驱动行为。</div></div>
+          <div class="insight-pt"><div class="insight-pt-title">更重要的是，它是一种关系的载体</div><div class="insight-pt-desc">续火花里，有很多跟你续的人其实<em>关系并不特别深</em>——但因为每天一两句提醒，关系就悄悄维持下去了。营养打卡可以做到同样的事：组队不只是为了免单，它是一个让两个人每天有理由互发一条消息的结构。</div></div>
+          <div class="insight-pt"><div class="insight-pt-title">单纯打卡可能还不够</div><div class="insight-pt-desc">如果只是「打卡」，互动很快会干燥。真正让关系维系的，是<em>有内容可以分享</em>——今天看到的营养知识、自己的成绩单变化。有得聊，打卡才真的变成关系。</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div><div class="ft-brand-name">京东健康营养学院</div><div class="ft-brand-sub">基础不能缺<br>从今天开始，把该稳住的稳住</div></div>
+    <div><div class="ft-col-title">课程体系</div><div class="ft-item">维矿基础</div><div class="ft-item">骨骼健康</div><div class="ft-item">心脑健康</div><div class="ft-item">肠道健康</div><div class="ft-item">选修课中心</div></div>
+    <div><div class="ft-col-title">参与方式</div><div class="ft-item">营养不偏科测试</div><div class="ft-item">每日出勤打卡</div><div class="ft-item">学习小组</div><div class="ft-item">学分中心</div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 京东健康营养学院</span><span>JD HEALTH NUTRITION ACADEMY</span></div>
+</footer>
+
+<script>
+function selOpt(el) { document.querySelectorAll('.t-opt').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); }
+function showRes() { document.getElementById('test-widget').style.display='none'; document.getElementById('result-widget').classList.add('show'); }
+function doCheckin() {
+  const c=document.getElementById('today-cell');
+  if(c&&!c.classList.contains('done')){ c.classList.remove('today'); c.classList.add('done'); }
+  const b=document.getElementById('att-btn');
+  if(b){ b.textContent='✓ 今日已出勤'; b.classList.add('done-state'); }
+}
+const obs=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll('.att-d.done').forEach((d,i)=>{ d.style.opacity='0'; d.style.transform='scale(0.4)'; d.style.transition=`opacity 0.18s ${i*22}ms,transform 0.18s ${i*22}ms`; requestAnimationFrame(()=>{ d.style.opacity='1'; d.style.transform='scale(1)'; }); }); } }); },{threshold:0.3});
+const ag=document.getElementById('att-grid'); if(ag) obs.observe(ag);
+</script>
+</body>
+</html>
